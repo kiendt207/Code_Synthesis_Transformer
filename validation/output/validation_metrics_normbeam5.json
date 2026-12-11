@@ -1,0 +1,354 @@
+{
+  "timing": {
+    "vac": {
+      "checkpoint": "vac_algolisp.pt",
+      "variant": "VAC",
+      "device": "cuda",
+      "beam_size": 5,
+      "length_penalty_alpha": 0.6,
+      "num_examples": 9967,
+      "total_time_sec": 761.3,
+      "ms_per_example": 76.38,
+      "output_file": "/content/drive/MyDrive/autocode_code_synthesis/validation_results/vac_pred_normbeam5.txt"
+    },
+    "gac": {
+      "checkpoint": "gac_algolisp.pt",
+      "variant": "GAC",
+      "device": "cuda",
+      "beam_size": 5,
+      "length_penalty_alpha": 0.6,
+      "num_examples": 9967,
+      "total_time_sec": 849.14,
+      "ms_per_example": 85.2,
+      "output_file": "/content/drive/MyDrive/autocode_code_synthesis/validation_results/gac_pred_normbeam5.txt"
+    }
+  },
+  "paper_matched": {
+    "vac": {
+      "mode": "paper_matched",
+      "programs_evaluated": 8960,
+      "tests_executed": 89600,
+      "accuracy": 0.96875,
+      "exact_match_accuracy": 0.8787946428571428,
+      "50p_accuracy": 0.9752232142857142,
+      "correct_program_num": 8680,
+      "exact_code_match_num": 7874,
+      "sdc": 806,
+      "sdc_sqr_related": 745,
+      "sdc_non_sqr": 61,
+      "almost_correct_num": 8738,
+      "almost_correct_minus_exact": 864,
+      "almost_correct_only": 58,
+      "syntax_error_freq": 0.0,
+      "runtime_exception_freq": 3.348214285714286e-05,
+      "bleu_reference": 0.9504946466576907,
+      "sdc_examples": [
+        {
+          "index": 232,
+          "description": "consider an array of numbers , your task is to find odd elements of the given array written from the end",
+          "ground_truth": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )"
+        },
+        {
+          "index": 378,
+          "description": "consider an array of numbers a , compute odd elements in a in reverse",
+          "ground_truth": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )",
+          "predicted": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )"
+        },
+        {
+          "index": 729,
+          "description": "consider an array of numbers a , your task is to compute the biggest element of squares of values in a reversed",
+          "ground_truth": "( reduce ( reverse ( map a square ) ) 0 max )",
+          "predicted": "( reduce ( map ( reverse a ) square ) 0 max )"
+        },
+        {
+          "index": 748,
+          "description": "given an array of numbers a , what are the elements among squares of values in a after only keeping the first half doubled",
+          "ground_truth": "( map ( map ( slice a 0 ( / ( len a ) 2 ) ) square ) ( partial0 2 * ) )",
+          "predicted": "( map ( slice ( map a square ) 0 ( / ( len ( map a square ) ) 2 ) ) ( partial0 2 * ) )"
+        },
+        {
+          "index": 800,
+          "description": "you are given an array of numbers a and a number b , only keep such elements that are less than b , your task is to find elements in a reversed that are odd",
+          "ground_truth": "( filter ( filter ( reverse a ) ( partial1 b < ) ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( filter ( reverse ( filter a ( partial1 b < ) ) ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )"
+        },
+        {
+          "index": 1366,
+          "description": "consider a number a , your task is to find the middle element among the individual digits of a with its digits reversed",
+          "ground_truth": "( reduce ( reverse ( digits ( deref ( digits a ) ( / ( len ( digits a ) ) 2 ) ) ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) )",
+          "predicted": "( deref ( digits ( reduce ( reverse ( digits a ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) ) ) ( / ( len ( digits ( reduce ( reverse ( digits a ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) ) ) ) 2 ) )"
+        },
+        {
+          "index": 1887,
+          "description": "given an array of numbers a , your task is to compute not divisible by two elements in a reversed",
+          "ground_truth": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )"
+        },
+        {
+          "index": 2009,
+          "description": "consider an array of numbers , compute reverse of not prime elements of the given array reversed",
+          "ground_truth": "( reverse ( reverse ( filter a ( combine ! is_prime ) ) ) )",
+          "predicted": "( reverse ( filter ( reverse a ) ( combine ! is_prime ) ) )"
+        },
+        {
+          "index": 2622,
+          "description": "consider numbers a and b , compute how many times you can replace the minimum of a and b with its digits reversed with sum of its digits before it becomes a single digit number",
+          "ground_truth": "( invoke1 ( lambda1 ( if ( == ( len ( digits arg1 ) ) 1 ) 0 ( + 1 ( self ( reduce ( digits arg1 ) 0 + ) ) ) ) ) ( min a ( reduce ( reverse ( digits b ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) ) ) )",
+          "predicted": "( invoke1 ( lambda1 ( if ( == ( len ( digits arg1 ) ) 1 ) 0 ( + 1 ( self ( reduce ( digits arg1 ) 0 + ) ) ) ) ) ( reduce ( reverse ( digits ( min a b ) ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) ) )"
+        },
+        {
+          "index": 2774,
+          "description": "given a number a , compute values among last half of the array consisting of digits of a multiplied by two",
+          "ground_truth": "( map ( slice ( digits a ) ( / ( len ( digits a ) ) 2 ) ( len ( digits a ) ) ) ( partial0 2 * ) )",
+          "predicted": "( slice ( map ( digits a ) ( partial0 2 * ) ) ( / ( len ( map ( digits a ) ( partial0 2 * ) ) ) 2 ) ( len ( map ( digits a ) ( partial0 2 * ) ) ) )"
+        }
+      ]
+    },
+    "gac": {
+      "mode": "paper_matched",
+      "programs_evaluated": 8960,
+      "tests_executed": 89600,
+      "accuracy": 0.9628348214285715,
+      "exact_match_accuracy": 0.8733258928571429,
+      "50p_accuracy": 0.9707589285714285,
+      "correct_program_num": 8627,
+      "exact_code_match_num": 7825,
+      "sdc": 802,
+      "sdc_sqr_related": 735,
+      "sdc_non_sqr": 67,
+      "almost_correct_num": 8698,
+      "almost_correct_minus_exact": 873,
+      "almost_correct_only": 71,
+      "syntax_error_freq": 0.0,
+      "runtime_exception_freq": 4.464285714285714e-05,
+      "bleu_reference": 0.9492655126402886,
+      "sdc_examples": [
+        {
+          "index": 232,
+          "description": "consider an array of numbers , your task is to find odd elements of the given array written from the end",
+          "ground_truth": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )"
+        },
+        {
+          "index": 303,
+          "description": "given an array of numbers a , let b be the average of values of a , reverse digits in b , your task is to compute b",
+          "ground_truth": "( reduce ( reverse ( digits ( / ( reduce a 0 + ) ( len a ) ) ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) )",
+          "predicted": "( reduce ( reverse ( digits ( / ( reduce ( reverse a ) 0 + ) ( len ( reverse a ) ) ) ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) )"
+        },
+        {
+          "index": 378,
+          "description": "consider an array of numbers a , compute odd elements in a in reverse",
+          "ground_truth": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )",
+          "predicted": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )"
+        },
+        {
+          "index": 748,
+          "description": "given an array of numbers a , what are the elements among squares of values in a after only keeping the first half doubled",
+          "ground_truth": "( map ( map ( slice a 0 ( / ( len a ) 2 ) ) square ) ( partial0 2 * ) )",
+          "predicted": "( map ( slice ( map a square ) 0 ( / ( len ( map a square ) ) 2 ) ) ( partial0 2 * ) )"
+        },
+        {
+          "index": 800,
+          "description": "you are given an array of numbers a and a number b , only keep such elements that are less than b , your task is to find elements in a reversed that are odd",
+          "ground_truth": "( filter ( filter ( reverse a ) ( partial1 b < ) ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( filter ( reverse ( filter a ( partial1 b < ) ) ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )"
+        },
+        {
+          "index": 836,
+          "description": "you are given an array of numbers a and numbers b and c , discard elements that are not smaller than c , find values in a after discarding elements that are not smaller than b written from the end",
+          "ground_truth": "( filter ( reverse ( filter a ( partial1 b < ) ) ) ( partial1 c < ) )",
+          "predicted": "( reverse ( filter ( filter a ( partial1 b < ) ) ( partial1 c < ) ) )"
+        },
+        {
+          "index": 1135,
+          "description": "consider an array of numbers a and a number b , multiply each element of a by b , your task is to compute not prime values in a in reverse",
+          "ground_truth": "( reverse ( filter ( map a ( partial1 b * ) ) ( combine ! is_prime ) ) )",
+          "predicted": "( filter ( reverse ( map a ( partial1 b * ) ) ) ( combine ! is_prime ) )"
+        },
+        {
+          "index": 1143,
+          "description": "given arrays of numbers a and b , remove all such elements from a that are not present in b reversed reversed , what is a",
+          "ground_truth": "( filter a ( lambda1 ( reduce ( map ( reverse ( reverse b ) ) ( partial0 arg1 == ) ) false || ) ) )",
+          "predicted": "( filter a ( lambda1 ( reduce ( map ( reverse b ) ( partial0 arg1 == ) ) false || ) ) )"
+        },
+        {
+          "index": 1235,
+          "description": "given an array of numbers , your task is to compute prime prime elements in the given array in reverse",
+          "ground_truth": "( filter ( filter ( reverse a ) is_prime ) is_prime )",
+          "predicted": "( filter ( reverse a ) is_prime )"
+        },
+        {
+          "index": 1303,
+          "description": "consider arrays of numbers a and b , find values of a that are present in b reversed reversed",
+          "ground_truth": "( reverse ( reverse ( filter a ( lambda1 ( reduce ( map b ( partial0 arg1 == ) ) false || ) ) ) ) )",
+          "predicted": "( filter a ( lambda1 ( reduce ( map ( reverse ( reverse b ) ) ( partial0 arg1 == ) ) false || ) ) )"
+        }
+      ]
+    }
+  },
+  "strict_full": {
+    "vac": {
+      "mode": "strict_full",
+      "programs_evaluated": 9967,
+      "tests_executed": 99670,
+      "accuracy": 0.8297381358482994,
+      "exact_match_accuracy": 0.8409752182201264,
+      "50p_accuracy": 0.8663589846493428,
+      "correct_program_num": 8270,
+      "exact_code_match_num": 8382,
+      "sdc": -112,
+      "sdc_sqr_related": 745,
+      "sdc_non_sqr": -857,
+      "almost_correct_num": 8635,
+      "almost_correct_minus_exact": 253,
+      "almost_correct_only": 365,
+      "syntax_error_freq": 0.0,
+      "runtime_exception_freq": 0.00589946824520919,
+      "bleu_reference": 0.9456817223153634,
+      "sdc_examples": [
+        {
+          "index": 232,
+          "description": "consider an array of numbers , your task is to find odd elements of the given array written from the end",
+          "ground_truth": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )"
+        },
+        {
+          "index": 378,
+          "description": "consider an array of numbers a , compute odd elements in a in reverse",
+          "ground_truth": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )",
+          "predicted": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )"
+        },
+        {
+          "index": 729,
+          "description": "consider an array of numbers a , your task is to compute the biggest element of squares of values in a reversed",
+          "ground_truth": "( reduce ( reverse ( map a square ) ) 0 max )",
+          "predicted": "( reduce ( map ( reverse a ) square ) 0 max )"
+        },
+        {
+          "index": 748,
+          "description": "given an array of numbers a , what are the elements among squares of values in a after only keeping the first half doubled",
+          "ground_truth": "( map ( map ( slice a 0 ( / ( len a ) 2 ) ) square ) ( partial0 2 * ) )",
+          "predicted": "( map ( slice ( map a square ) 0 ( / ( len ( map a square ) ) 2 ) ) ( partial0 2 * ) )"
+        },
+        {
+          "index": 800,
+          "description": "you are given an array of numbers a and a number b , only keep such elements that are less than b , your task is to find elements in a reversed that are odd",
+          "ground_truth": "( filter ( filter ( reverse a ) ( partial1 b < ) ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( filter ( reverse ( filter a ( partial1 b < ) ) ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )"
+        },
+        {
+          "index": 1366,
+          "description": "consider a number a , your task is to find the middle element among the individual digits of a with its digits reversed",
+          "ground_truth": "( reduce ( reverse ( digits ( deref ( digits a ) ( / ( len ( digits a ) ) 2 ) ) ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) )",
+          "predicted": "( deref ( digits ( reduce ( reverse ( digits a ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) ) ) ( / ( len ( digits ( reduce ( reverse ( digits a ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) ) ) ) 2 ) )"
+        },
+        {
+          "index": 1887,
+          "description": "given an array of numbers a , your task is to compute not divisible by two elements in a reversed",
+          "ground_truth": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )"
+        },
+        {
+          "index": 2009,
+          "description": "consider an array of numbers , compute reverse of not prime elements of the given array reversed",
+          "ground_truth": "( reverse ( reverse ( filter a ( combine ! is_prime ) ) ) )",
+          "predicted": "( reverse ( filter ( reverse a ) ( combine ! is_prime ) ) )"
+        },
+        {
+          "index": 2622,
+          "description": "consider numbers a and b , compute how many times you can replace the minimum of a and b with its digits reversed with sum of its digits before it becomes a single digit number",
+          "ground_truth": "( invoke1 ( lambda1 ( if ( == ( len ( digits arg1 ) ) 1 ) 0 ( + 1 ( self ( reduce ( digits arg1 ) 0 + ) ) ) ) ) ( min a ( reduce ( reverse ( digits b ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) ) ) )",
+          "predicted": "( invoke1 ( lambda1 ( if ( == ( len ( digits arg1 ) ) 1 ) 0 ( + 1 ( self ( reduce ( digits arg1 ) 0 + ) ) ) ) ) ( reduce ( reverse ( digits ( min a b ) ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) ) )"
+        },
+        {
+          "index": 2774,
+          "description": "given a number a , compute values among last half of the array consisting of digits of a multiplied by two",
+          "ground_truth": "( map ( slice ( digits a ) ( / ( len ( digits a ) ) 2 ) ( len ( digits a ) ) ) ( partial0 2 * ) )",
+          "predicted": "( slice ( map ( digits a ) ( partial0 2 * ) ) ( / ( len ( map ( digits a ) ( partial0 2 * ) ) ) 2 ) ( len ( map ( digits a ) ( partial0 2 * ) ) ) )"
+        }
+      ]
+    },
+    "gac": {
+      "mode": "strict_full",
+      "programs_evaluated": 9967,
+      "tests_executed": 99670,
+      "accuracy": 0.8244205879402027,
+      "exact_match_accuracy": 0.8357580014046353,
+      "50p_accuracy": 0.8620447476673021,
+      "correct_program_num": 8217,
+      "exact_code_match_num": 8330,
+      "sdc": -113,
+      "sdc_sqr_related": 735,
+      "sdc_non_sqr": -848,
+      "almost_correct_num": 8592,
+      "almost_correct_minus_exact": 262,
+      "almost_correct_only": 375,
+      "syntax_error_freq": 0.0,
+      "runtime_exception_freq": 0.00589946824520919,
+      "bleu_reference": 0.944579724195137,
+      "sdc_examples": [
+        {
+          "index": 232,
+          "description": "consider an array of numbers , your task is to find odd elements of the given array written from the end",
+          "ground_truth": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )"
+        },
+        {
+          "index": 303,
+          "description": "given an array of numbers a , let b be the average of values of a , reverse digits in b , your task is to compute b",
+          "ground_truth": "( reduce ( reverse ( digits ( / ( reduce a 0 + ) ( len a ) ) ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) )",
+          "predicted": "( reduce ( reverse ( digits ( / ( reduce ( reverse a ) 0 + ) ( len ( reverse a ) ) ) ) ) 0 ( lambda2 ( + ( * arg1 10 ) arg2 ) ) )"
+        },
+        {
+          "index": 378,
+          "description": "consider an array of numbers a , compute odd elements in a in reverse",
+          "ground_truth": "( reverse ( filter a ( lambda1 ( == ( % arg1 2 ) 1 ) ) ) )",
+          "predicted": "( filter ( reverse a ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )"
+        },
+        {
+          "index": 748,
+          "description": "given an array of numbers a , what are the elements among squares of values in a after only keeping the first half doubled",
+          "ground_truth": "( map ( map ( slice a 0 ( / ( len a ) 2 ) ) square ) ( partial0 2 * ) )",
+          "predicted": "( map ( slice ( map a square ) 0 ( / ( len ( map a square ) ) 2 ) ) ( partial0 2 * ) )"
+        },
+        {
+          "index": 800,
+          "description": "you are given an array of numbers a and a number b , only keep such elements that are less than b , your task is to find elements in a reversed that are odd",
+          "ground_truth": "( filter ( filter ( reverse a ) ( partial1 b < ) ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )",
+          "predicted": "( filter ( reverse ( filter a ( partial1 b < ) ) ) ( lambda1 ( == ( % arg1 2 ) 1 ) ) )"
+        },
+        {
+          "index": 836,
+          "description": "you are given an array of numbers a and numbers b and c , discard elements that are not smaller than c , find values in a after discarding elements that are not smaller than b written from the end",
+          "ground_truth": "( filter ( reverse ( filter a ( partial1 b < ) ) ) ( partial1 c < ) )",
+          "predicted": "( reverse ( filter ( filter a ( partial1 b < ) ) ( partial1 c < ) ) )"
+        },
+        {
+          "index": 1135,
+          "description": "consider an array of numbers a and a number b , multiply each element of a by b , your task is to compute not prime values in a in reverse",
+          "ground_truth": "( reverse ( filter ( map a ( partial1 b * ) ) ( combine ! is_prime ) ) )",
+          "predicted": "( filter ( reverse ( map a ( partial1 b * ) ) ) ( combine ! is_prime ) )"
+        },
+        {
+          "index": 1143,
+          "description": "given arrays of numbers a and b , remove all such elements from a that are not present in b reversed reversed , what is a",
+          "ground_truth": "( filter a ( lambda1 ( reduce ( map ( reverse ( reverse b ) ) ( partial0 arg1 == ) ) false || ) ) )",
+          "predicted": "( filter a ( lambda1 ( reduce ( map ( reverse b ) ( partial0 arg1 == ) ) false || ) ) )"
+        },
+        {
+          "index": 1235,
+          "description": "given an array of numbers , your task is to compute prime prime elements in the given array in reverse",
+          "ground_truth": "( filter ( filter ( reverse a ) is_prime ) is_prime )",
+          "predicted": "( filter ( reverse a ) is_prime )"
+        },
+        {
+          "index": 1303,
+          "description": "consider arrays of numbers a and b , find values of a that are present in b reversed reversed",
+          "ground_truth": "( reverse ( reverse ( filter a ( lambda1 ( reduce ( map b ( partial0 arg1 == ) ) false || ) ) ) ) )",
+          "predicted": "( filter a ( lambda1 ( reduce ( map ( reverse ( reverse b ) ) ( partial0 arg1 == ) ) false || ) ) )"
+        }
+      ]
+    }
+  }
+}

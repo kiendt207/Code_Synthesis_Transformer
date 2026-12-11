@@ -1,0 +1,32 @@
+{
+  "timing": {
+    "variant": "VAC",
+    "beam_size": 5,
+    "total_time_sec": 3721.13,
+    "ms_per_example": 373.35
+  },
+  "paper_matched": {
+    "mode": "paper_matched",
+    "programs_evaluated": 8960,
+    "accuracy": 0.91640625,
+    "exact_match_accuracy": 0.9104910714285714,
+    "sdc": 53,
+    "almost_correct_only": 77,
+    "50p_accuracy": 0.925,
+    "syntax_error_freq": 0.0,
+    "runtime_exception_freq": 0.0001674107142857143,
+    "bleu_reference": 0.984476503638351
+  },
+  "strict_full": {
+    "mode": "strict_full",
+    "programs_evaluated": 9967,
+    "accuracy": 0.8238186013845691,
+    "exact_match_accuracy": 0.916524530952142,
+    "sdc": -924,
+    "almost_correct_only": 378,
+    "50p_accuracy": 0.8617437543894853,
+    "syntax_error_freq": 0.0,
+    "runtime_exception_freq": 0.006009832447075349,
+    "bleu_reference": 0.9857047639224311
+  }
+}

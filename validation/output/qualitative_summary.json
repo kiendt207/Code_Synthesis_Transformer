@@ -1,0 +1,76 @@
+{
+  "vac_swap": {
+    "variant": "VAC",
+    "num_examples": 300,
+    "orig_acc": 0.9366666666666666,
+    "swap_acc": 0.38,
+    "acc_drop": 0.5566666666666666,
+    "unchanged_output_rate": 0.608540925266904,
+    "failure_samples": [
+      {
+        "orig_text": "given arrays of numbers a and d and numbers b and c , find values among values of a from position b to position c ( 0 based ) that also appear in d",
+        "swap_text": "given arrays of numbers a and b and numbers d and c , find values among values of a from position d to position c ( 0 based ) that also appear in b",
+        "orig_pred": "( filter ( slice a b c ) ( lambda1 ( reduce ( map d ( partial0 arg1 == ) ) false || ) ) )",
+        "swap_pred": "( filter ( slice a ( head b ) c ) ( lambda1 ( reduce ( map d ( partial0 arg1 == ) ) false || ) ) )",
+        "unchanged": "False"
+      },
+      {
+        "orig_text": "you are given arrays of numbers a and d and numbers b and c , find number of indices e such that e - th value in a is smaller than e - th value among values in d starting at position b ending at c ( indexes start with 0 )",
+        "swap_text": "you are given arrays of numbers a and b and numbers d and c , find number of indices e such that e - th value in a is smaller than e - th value among values in b starting at position d ending at c ( indexes start with 0 )",
+        "orig_pred": "( reduce ( map ( range 0 ( min ( len a ) ( len ( slice d b c ) ) ) ) ( lambda1 ( if ( < ( deref a arg1 ) ( deref ( slice d b c ) arg1 ) ) 1 0 ) ) ) 0 + )",
+        "swap_pred": "( reduce ( map ( range 0 ( min ( len a ) ( len ( slice b c ) ) ) ) ( lambda1 ( if ( < ( deref a arg1 ) ( deref ( slice b c ) arg1 ) ) 1 0 ) ) ) 0 + )",
+        "unchanged": "False"
+      },
+      {
+        "orig_text": "consider an array of numbers and numbers b , c and d , compute subarray of the given array starting at b ending at the product of c and d ( indices begin with 0 )",
+        "swap_text": "consider an array of numbers and numbers d , c and b , compute subarray of the given array starting at d ending at the product of c and b ( indices begin with 0 )",
+        "orig_pred": "( slice a b ( * c d ) )",
+        "swap_pred": "( slice a ( * c b ) ( * c d ) )",
+        "unchanged": "False"
+      }
+    ]
+  },
+  "gac_swap": {
+    "variant": "GAC",
+    "num_examples": 300,
+    "orig_acc": 0.9366666666666666,
+    "swap_acc": 0.29,
+    "acc_drop": 0.6466666666666667,
+    "unchanged_output_rate": 0.8327402135231317,
+    "failure_samples": [
+      {
+        "orig_text": "given arrays of numbers a and d and numbers b and c , find values among values of a from position b to position c ( 0 based ) that also appear in d",
+        "swap_text": "given arrays of numbers a and b and numbers d and c , find values among values of a from position d to position c ( 0 based ) that also appear in b",
+        "orig_pred": "( filter ( slice a b c ) ( lambda1 ( reduce ( map d ( partial0 arg1 == ) ) false || ) ) )",
+        "swap_pred": "( filter ( slice a ( head b ) c ) ( lambda1 ( reduce ( map d ( partial0 arg1 == ) ) false || ) ) )",
+        "unchanged": "False"
+      },
+      {
+        "orig_text": "you are given arrays of numbers a and d and numbers b and c , find number of indices e such that e - th value in a is smaller than e - th value among values in d starting at position b ending at c ( indexes start with 0 )",
+        "swap_text": "you are given arrays of numbers a and b and numbers d and c , find number of indices e such that e - th value in a is smaller than e - th value among values in b starting at position d ending at c ( indexes start with 0 )",
+        "orig_pred": "( reduce ( map ( range 0 ( min ( len a ) ( len ( slice d b c ) ) ) ) ( lambda1 ( if ( < ( deref a arg1 ) ( deref ( slice d b c ) arg1 ) ) 1 0 ) ) ) 0 + )",
+        "swap_pred": "( reduce ( map ( range 0 ( min ( len a ) ( len ( slice d ( len b ) c ) ) ) ) ( lambda1 ( if ( < ( deref a arg1 ) ( deref ( slice d ( len b ) c ) arg1 ) ) 1 0 ) ) ) 0 + )",
+        "unchanged": "False"
+      },
+      {
+        "orig_text": "consider an array of numbers and numbers b , c and d , compute subarray of the given array starting at b ending at the product of c and d ( indices begin with 0 )",
+        "swap_text": "consider an array of numbers and numbers d , c and b , compute subarray of the given array starting at d ending at the product of c and b ( indices begin with 0 )",
+        "orig_pred": "( slice a b ( * c d ) )",
+        "swap_pred": "( slice a ( * c b ) d )",
+        "unchanged": "False"
+      }
+    ]
+  },
+  "fig2_vac_out": [
+    "(",
+    "digits",
+    "a",
+    ")"
+  ],
+  "fig2_gac_out": [
+    "(",
+    "digits",
+    "a",
+    ")"
+  ]
+}

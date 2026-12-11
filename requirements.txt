@@ -1,0 +1,10 @@
+# Core dependencies (install CPU-only PyTorch locally via --extra-index-url https://download.pytorch.org/whl/cpu;
+# on Kaggle/Colab GPU, PyTorch with CUDA is preinstalled)
+torch>=2.1.0
+numpy>=1.24.0
+tqdm>=4.66.0
+matplotlib>=3.8.0
+seaborn>=0.13.0
+pyyaml>=6.0
+six>=1.16.0
+pytest>=8.0.0

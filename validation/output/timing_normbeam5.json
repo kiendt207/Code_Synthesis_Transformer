@@ -1,0 +1,24 @@
+{
+  "vac": {
+    "checkpoint": "vac_algolisp.pt",
+    "variant": "VAC",
+    "device": "cuda",
+    "beam_size": 5,
+    "length_penalty_alpha": 0.6,
+    "num_examples": 9967,
+    "total_time_sec": 761.3,
+    "ms_per_example": 76.38,
+    "output_file": "/content/drive/MyDrive/autocode_code_synthesis/validation_results/vac_pred_normbeam5.txt"
+  },
+  "gac": {
+    "checkpoint": "gac_algolisp.pt",
+    "variant": "GAC",
+    "device": "cuda",
+    "beam_size": 5,
+    "length_penalty_alpha": 0.6,
+    "num_examples": 9967,
+    "total_time_sec": 849.14,
+    "ms_per_example": 85.2,
+    "output_file": "/content/drive/MyDrive/autocode_code_synthesis/validation_results/gac_pred_normbeam5.txt"
+  }
+}

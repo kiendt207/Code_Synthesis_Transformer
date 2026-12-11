@@ -1,0 +1,22 @@
+{
+  "timing": {
+    "total_time_sec": 325.48,
+    "ms_per_example": 32.66
+  },
+  "paper_matched": {
+    "programs_evaluated": 8961,
+    "accuracy": 0.9229996652159357,
+    "exact_match_accuracy": 0.9080459770114943,
+    "sdc": 134,
+    "almost_correct_only": 230,
+    "syntax_error_freq": 0.0,
+    "runtime_exception_freq": 0.000970873786407767
+  },
+  "strict_full_vs_paper_0.858": {
+    "programs_evaluated": 9967,
+    "accuracy": 0.829838466940905,
+    "exact_match_accuracy": 0.9097020166549614,
+    "syntax_error_freq": 0.0,
+    "runtime_exception_freq": 0.006842580515701816
+  }
+}

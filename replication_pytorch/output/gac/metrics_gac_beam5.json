@@ -1,0 +1,32 @@
+{
+  "timing": {
+    "variant": "GAC",
+    "beam_size": 5,
+    "total_time_sec": 5256.86,
+    "ms_per_example": 527.43
+  },
+  "paper_matched": {
+    "mode": "paper_matched",
+    "programs_evaluated": 8960,
+    "accuracy": 0.9123883928571429,
+    "exact_match_accuracy": 0.9024553571428572,
+    "sdc": 89,
+    "almost_correct_only": 92,
+    "50p_accuracy": 0.92265625,
+    "syntax_error_freq": 0.0,
+    "runtime_exception_freq": 3.348214285714286e-05,
+    "bleu_reference": 0.983612838139691
+  },
+  "strict_full": {
+    "mode": "strict_full",
+    "programs_evaluated": 9967,
+    "accuracy": 0.8202066820507675,
+    "exact_match_accuracy": 0.9080967191732718,
+    "sdc": -876,
+    "almost_correct_only": 394,
+    "50p_accuracy": 0.8597371325373734,
+    "syntax_error_freq": 0.0,
+    "runtime_exception_freq": 0.0058693689174275105,
+    "bleu_reference": 0.9847994196587775
+  }
+}
